@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melfin & Jesty Felsi - Wedding Invitation</title>
+
+    <!-- Elegant Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-gold: #bfa175;
+            --sage-green: #8aa382;
+            --bg-color: #fdfbf7;
+            --text-dark: #2c2c2c;
+            --border-color: #f0e9e1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Watercolor eucalyptus background overlay - Refined for readability */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(253, 251, 247, 0) 0%, rgba(253, 251, 247, 0.8) 70%, var(--bg-color) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Top and Bottom explicit corner accents using the same floral to create framing */
+        .corner-accent {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background-image: url('assets/bg_floral_1776520797736.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+            mix-blend-mode: multiply;
+        }
+
+        .corner-accent.top {
+            top: -50px;
+            left: -50px;
+            background-position: top left;
+        }
+
+        .corner-accent.bottom {
+            bottom: -50px;
+            right: -50px;
+            background-position: bottom right;
+            transform: rotate(180deg);
+        }
+
+        /* Content container to ensure text is always above background */
+        .content-container {
+            position: relative;
+            z-index: 2;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        h1,
+        h2,
+        h3,
+        .elegant {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .cursive {
+            font-family: 'Great Vibes', cursive;
+            color: var(--primary-gold);
+            font-size: 4rem;
+            font-weight: normal;
+        }
+
+        /* --- ENVELOPE --- */
+        #envelope-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(253, 251, 247, 0.98);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1.5s ease;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: #eaddcf;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            transition: transform 0.5s ease;
+            border-radius: 5px;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 100px solid #d9c8b6;
+            transform-origin: top;
+            transition: transform 1s ease 0.2s;
+            z-index: 3;
+        }
+
+        .envelope-front {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid #ecdcd0;
+            border-right: 150px solid #ecdcd0;
+            border-bottom: 100px solid #f4e8df;
+            z-index: 2;
+        }
+
+        .letter {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 280px;
+            height: 180px;
+            background: white;
+            z-index: 1;
+            transition: transform 1s ease 1s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            border: 1px solid var(--primary-gold);
+        }
+
+        .click-text {
+            color: var(--sage-green);
+            margin-top: 40px;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            animation: pulse 1.5s infinite;
+            text-transform: uppercase;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(-150px);
+            z-index: 4;
+        }
+
+        /* --- CONTENT --- */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 1.2s cubic-bezier(0.5, 0, 0, 1), transform 1.2s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section {
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        #verse-section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #typewriter-text {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.8rem;
+            color: var(--sage-green);
+            border-right: 2px solid var(--primary-gold);
+            white-space: pre-wrap;
+            display: inline-block;
+            animation: blink 0.75s step-end infinite;
+            line-height: 1.5;
+            padding: 0 20px;
+        }
+
+        @keyframes blink {
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 1s ease;
+            color: var(--primary-gold);
+            animation: bounce 2s infinite;
+            font-size: 2rem;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0) translateX(-50%);
+            }
+
+            40% {
+                transform: translateY(-20px) translateX(-50%);
+            }
+
+            60% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+        }
+
+        .couple-names {
+            font-size: 5rem;
+            margin: 15px 0;
+            line-height: 1.1;
+            color: var(--text-dark);
+        }
+
+        .ampersand {
+            font-size: 4rem;
+            color: var(--primary-gold);
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .invite-message {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #555;
+            max-width: 700px;
+            margin: 30px auto;
+            letter-spacing: 1px;
+        }
+
+        /* --- SCRATCH CARDS --- */
+        .scratch-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .scratch-card {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            background: #fff;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+        }
+
+        .scratch-text {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            z-index: 1;
+        }
+
+        .scratch-label {
+            font-size: 0.85rem;
+            color: var(--sage-green);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            z-index: 1;
+            margin-bottom: 5px;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            cursor: crosshair;
+        }
+
+        .save-the-date-txt {
+            font-size: 2.5rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            opacity: 0;
+            transition: opacity 2s ease;
+            margin-bottom: 10px;
+            color: var(--primary-gold);
+        }
+
+        /* --- ROAD ANIMATION --- */
+        #events-section {
+            position: relative;
+            padding: 100px 20px;
+            margin-top: 50px;
+        }
+
+        .road-line {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 100%;
+            background: #e8e4de;
+            z-index: 0;
+            border-radius: 20px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .road-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: repeating-linear-gradient(to bottom, #fff 0, #fff 20px, transparent 20px, transparent 40px);
+        }
+
+        /* The entire grouping that slides down the road */
+        .travel-group {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 250px;
+            z-index: 5;
+            transition: transform 0.1s linear;
+        }
+
+        /* Specific 3d assets inside the group */
+        .asset-3d {
+            position: absolute;
+            transition: opacity 0.5s ease;
+            mix-blend-mode: multiply;
+            /* removes white background */
+            object-fit: contain;
+        }
+
+        .img-thar {
+            width: 180px;
+            height: 180px;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 50px;
+        }
+
+        .img-vintage {
+            width: 180px;
+            height: 180px;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 50px;
+            opacity: 0;
+        }
+
+        /* Driving Animation */
+        @keyframes drive {
+            0% {
+                transform: translateX(-50%) translateY(0) rotate(0deg);
+            }
+
+            25% {
+                transform: translateX(-50%) translateY(-2px) rotate(1deg);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(0) rotate(0deg);
+            }
+
+            75% {
+                transform: translateX(-50%) translateY(-2px) rotate(-1deg);
+            }
+
+            100% {
+                transform: translateX(-50%) translateY(0) rotate(0deg);
+            }
+        }
+
+        .is-driving .asset-3d {
+            animation: drive 0.2s infinite linear;
+        }
+
+        .timeline-event {
+            position: relative;
+            width: 42%;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+            margin-bottom: 250px;
+            z-index: 2;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(5px);
+        }
+
+        .timeline-event::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            width: 30px;
+            height: 2px;
+            background: var(--primary-gold);
+        }
+
+        .timeline-event.left {
+            left: 0;
+            text-align: right;
+            border-right: 5px solid var(--primary-gold);
+        }
+
+        .timeline-event.left::before {
+            right: -30px;
+        }
+
+        .timeline-event.right {
+            left: 58%;
+            text-align: left;
+            border-left: 5px solid var(--primary-gold);
+        }
+
+        .timeline-event.right::before {
+            left: -30px;
+        }
+
+        .event-date {
+            color: var(--primary-gold);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .map-container {
+            margin-top: 20px;
+            width: 100%;
+            max-width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            background: #f4e8df;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .message-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 30px;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+            max-width: 600px;
+            margin: 80px auto;
+            border: 1px solid var(--primary-gold);
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .message-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .gift-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            animation: gentlePulse 2s infinite ease-in-out;
+        }
+
+        @keyframes gentlePulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        #random-msg-text {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 16px;
+            }
+
+            .couple-names {
+                font-size: 3.5rem;
+            }
+
+            .cursive {
+                font-size: 3rem;
+            }
+
+            .corner-accent {
+                width: 220px;
+                height: 220px;
+                opacity: 0.45;
+            }
+
+            .corner-accent.top {
+                top: -30px;
+                left: -30px;
+            }
+
+            .corner-accent.bottom {
+                bottom: -30px;
+                right: -30px;
+            }
+
+            #events-section {
+                padding: 60px 16px;
+            }
+
+            .timeline-event {
+                width: calc(100% - 80px);
+                margin-left: 70px;
+                margin-right: 10px;
+                margin-bottom: 160px;
+                margin-top: 0 !important;
+                padding: 24px 20px;
+                text-align: left !important;
+                left: 0 !important;
+                border-left: 5px solid var(--primary-gold);
+                border-right: none;
+                box-sizing: border-box;
+            }
+
+            .timeline-event.left::before,
+            .timeline-event.right::before {
+                display: none;
+            }
+
+            .timeline-event#event-wedding,
+            .timeline-event#event-reception {
+                margin-top: 0 !important;
+            }
+
+            .map-container {
+                height: 130px;
+            }
+
+            .road-line {
+                left: 24px;
+                transform: none;
+                width: 18px;
+            }
+
+            .road-line::after {
+                left: 7px;
+                width: 3px;
+                background: repeating-linear-gradient(to bottom, #fff 0, #fff 14px, transparent 14px, transparent 28px);
+            }
+
+            .travel-group {
+                left: 33px;
+                width: 150px;
+                height: 170px;
+                transform: translateX(-50%);
+            }
+
+            .img-thar,
+            .img-vintage {
+                width: 145px;
+                height: 145px;
+                top: 20px;
+            }
+
+            .message-container {
+                margin: 60px 16px;
+                padding: 40px 24px;
+            }
+
+            .save-the-date-txt {
+                font-size: 1.8rem;
+                letter-spacing: 3px;
+            }
+
+            .scratch-card {
+                width: 100px;
+                height: 100px;
+            }
+
+            .scratch-text {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .couple-names {
+                font-size: 2.6rem;
+            }
+
+            .ampersand {
+                font-size: 3rem;
+            }
+
+            .invite-message {
+                font-size: 0.95rem;
+                line-height: 1.8;
+            }
+
+            .corner-accent {
+                width: 160px;
+                height: 160px;
+                opacity: 0.35;
+            }
+
+            #typewriter-text {
+                font-size: 1.2rem;
+            }
+
+            .timeline-event {
+                width: calc(100% - 60px);
+                margin-left: 54px;
+                margin-right: 6px;
+                padding: 20px 16px;
+                margin-bottom: 140px;
+            }
+
+            .map-container {
+                height: 115px;
+            }
+
+            .road-line {
+                left: 18px;
+                width: 14px;
+            }
+
+            .road-line::after {
+                left: 5px;
+                width: 2px;
+            }
+
+            .travel-group {
+                left: 25px;
+                width: 125px;
+                height: 145px;
+            }
+
+            .img-thar,
+            .img-vintage {
+                width: 120px;
+                height: 120px;
+                top: 15px;
+            }
+
+            .scratch-container {
+                gap: 12px;
+            }
+
+            .scratch-card {
+                width: 90px;
+                height: 90px;
+            }
+
+            h2.cursive {
+                font-size: 2.8rem !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background Framing -->
+    <div class="bg-overlay"></div>
+    <div class="corner-accent top"></div>
+    <div class="corner-accent bottom"></div>
+
+    <!-- ENVELOPE -->
+    <div id="envelope-screen">
+        <h1
+            style="font-family: 'Playfair Display'; color: var(--sage-green); margin-bottom: 30px; font-size: 2rem; letter-spacing: 2px;">
+            You're Invited</h1>
+        <div class="envelope-wrapper" id="envelope-btn">
+            <div class="envelope-flap"></div>
+            <div class="envelope-front"></div>
+            <div class="letter">
+                <span class="cursive" style="font-size: 2.5rem; color: var(--sage-green);">M & F</span>
+            </div>
+        </div>
+        <div class="click-text">Tap to Open</div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-content" style="opacity: 0; height: 100vh; overflow: hidden;">
+
+        <section id="verse-section">
+            <div id="typewriter-text"></div>
+            <div class="scroll-indicator" id="scroll-arrow">↓</div>
+        </section>
+
+        <section id="couple-section" class="fade-up">
+            <h3 style="letter-spacing: 4px; text-transform: uppercase; font-size: 0.9rem; color: var(--sage-green);">
+                Together with our families</h3>
+            <div class="couple-names elegant">
+                Melfin Silva <br><span class="ampersand">&</span> <br>Jesty Felsi
+            </div>
+            <p class="invite-message">
+                Joyfully invite you to share in our happiness and witness our commitment to each other as they unite in
+                marriage. We would be absolutely thrilled to have you join us on our special day!
+            </p>
+        </section>
+
+        <section id="date-section" class="fade-up">
+            <h2 class="save-the-date-txt elegant" id="std-text">Save The Date</h2>
+            <p style="font-style: italic; color: gray; margin-bottom: 20px; font-family: 'Playfair Display';"
+                id="instruction-txt">Scratch the gold to reveal our special date</p>
+
+            <div class="scratch-container">
+                <div class="scratch-card"><span class="scratch-label">Month</span><span
+                        class="scratch-text">MAY</span><canvas id="canvas-month"></canvas></div>
+                <div class="scratch-card"><span class="scratch-label">Date</span><span
+                        class="scratch-text">25</span><canvas id="canvas-date"></canvas></div>
+                <div class="scratch-card"><span class="scratch-label">Year</span><span
+                        class="scratch-text">2026</span><canvas id="canvas-year"></canvas></div>
+            </div>
+        </section>
+
+        <section id="events-section">
+            <h2 class="elegant"
+                style="font-size: 3rem; margin-bottom: 80px; text-align: center; color: var(--sage-green);">Our Journey
+            </h2>
+            <div class="road-line"></div>
+
+            <!-- 3D Miniature Travel Group -->
+            <div class="travel-group" id="traveling-group">
+                <img src="assets/thar_with_couple_1776521544379.png" alt="Thar Jeep" class="asset-3d img-thar"
+                    id="asset-thar">
+                <img src="assets/vintage_with_couple_1776521562736.png" alt="Vintage Car" class="asset-3d img-vintage"
+                    id="asset-vintage">
+            </div>
+
+            <!-- Events -->
+            <div class="timeline-event left fade-up" id="event-engagement">
+                <h3 class="cursive">Engagement</h3>
+                <div class="event-date">May 23rd, 2026 | 5:00 PM</div>
+                <p>Vidiyal Community Hall,<br>Choozhal</p>
+                <div class="map-container">
+                    <iframe
+                        data-src="https://maps.google.com/maps?q=Vidiyal+Community+hall+Choozhal&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                        loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <div class="timeline-event right fade-up" id="event-wedding" style="margin-top: 250px;">
+                <h3 class="cursive">Holy Matrimony</h3>
+                <div class="event-date">May 25th, 2026 | 11:30 AM</div>
+                <p>St. Mary's Church,<br>Vallavilai</p>
+                <div class="map-container">
+                    <iframe
+                        data-src="https://maps.google.com/maps?q=St+Marys+Church+Vallavilai&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                        loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <div class="timeline-event left fade-up" id="event-reception" style="margin-top: 250px;">
+                <h3 class="cursive">Reception</h3>
+                <div class="event-date">May 25th, 2026 | After Mass</div>
+                <p>St. Mary's Community Hall,<br>Vallavilai</p>
+                <div class="map-container">
+                    <iframe
+                        data-src="https://maps.google.com/maps?q=St+Marys+Community+hall+vallavilai&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                        loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="fade-up" style="padding-bottom: 250px;">
+            <div class="message-container" id="msg-btn">
+                <div class="gift-icon">💌</div>
+                <h3 class="elegant" style="font-size: 1.8rem; margin-bottom: 10px; color: var(--sage-green);">A Note For
+                    You</h3>
+                <p style="color: gray; margin-bottom: 20px; font-size: 0.9rem;">Click to open</p>
+                <div id="random-msg-text">...</div>
+            </div>
+            <h2 class="cursive" style="font-size: 4rem; margin-top: 80px;">We can't wait to see you!</h2>
+        </section>
+    </div>
+
+    <!-- CDN Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- SAFER JAVASCRIPT BLOCK -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. Envelope Logic
+            let isOpened = false;
+            const envelopeBtn = document.getElementById('envelope-btn');
+
+            if (envelopeBtn) {
+                envelopeBtn.addEventListener('click', () => {
+                    if (isOpened) return;
+                    isOpened = true;
+
+                    envelopeBtn.classList.add('open');
+
+                    setTimeout(() => {
+                        document.getElementById('envelope-screen').style.opacity = '0';
+                        setTimeout(() => {
+                            document.getElementById('envelope-screen').style.display = 'none';
+                            const mainContent = document.getElementById('main-content');
+                            mainContent.style.opacity = '1';
+                            mainContent.style.height = 'auto';
+                            mainContent.style.overflow = 'visible';
+
+                            startTypewriter();
+
+                            // Load Maps ONLY after opening (Fixes Chrome security error)
+                            document.querySelectorAll('iframe[data-src]').forEach(iframe => {
+                                iframe.setAttribute('src', iframe.getAttribute('data-src'));
+                            });
+
+                        }, 1000);
+                    }, 1200);
+                });
+            }
+
+            // 2. Typewriter Effect
+            const verse = '"Let all that you do be done in love." \n— 1 Corinthians 16:14';
+            let i = 0;
+            function startTypewriter() {
+                if (i < verse.length) {
+                    document.getElementById("typewriter-text").innerHTML += verse.charAt(i);
+                    i++;
+                    setTimeout(startTypewriter, 60);
+                } else {
+                    document.getElementById("typewriter-text").style.animation = "none";
+                    setTimeout(() => {
+                        document.getElementById('scroll-arrow').style.opacity = '1';
+                        // Gracefully scroll down to the next section after typing
+                        if (window.scrollY < 50) {
+                            const coupleSection = document.getElementById('couple-section');
+                            if (coupleSection) {
+                                coupleSection.scrollIntoView({ behavior: 'smooth' });
+                            }
+                        }
+                    }, 2000);
+                }
+            }
+
+            // 3. Scroll Observer for lazy loads
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        if (entry.target.id === 'couple-section') {
+                            document.getElementById('scroll-arrow').style.display = 'none';
+                        }
+                    }
+                });
+            }, { threshold: 0.15 });
+            document.querySelectorAll('.fade-up').forEach((el) => observer.observe(el));
+
+            // 4. Scratch Cards
+            const canvases = [
+                { id: 'canvas-month', cleared: false },
+                { id: 'canvas-date', cleared: false },
+                { id: 'canvas-year', cleared: false }
+            ];
+            let hasPopped = false;
+
+            canvases.forEach(item => {
+                const canvas = document.getElementById(item.id);
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                canvas.width = 130; canvas.height = 130;
+
+                ctx.fillStyle = '#bfa175';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#fdfbf7'; ctx.font = "bold 14px Montserrat";
+                ctx.textAlign = "center"; ctx.fillText("SCRATCH", canvas.width / 2, canvas.height / 2 + 5);
+
+                let isDrawing = false;
+                function getCoordinates(e) {
+                    const rect = canvas.getBoundingClientRect();
+                    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                    return { x: clientX - rect.left, y: clientY - rect.top };
+                }
+
+                function scratch(e) {
+                    if (!isDrawing) return;
+                    e.preventDefault();
+                    const { x, y } = getCoordinates(e);
+                    ctx.globalCompositeOperation = 'destination-out';
+                    ctx.beginPath(); ctx.arc(x, y, 18, 0, Math.PI * 2); ctx.fill();
+                    checkClearance();
+                }
+
+                canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
+                canvas.addEventListener('mousemove', scratch);
+                canvas.addEventListener('mouseup', () => isDrawing = false);
+                canvas.addEventListener('mouseleave', () => isDrawing = false);
+                canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: false });
+                canvas.addEventListener('touchmove', scratch, { passive: false });
+                canvas.addEventListener('touchend', () => isDrawing = false);
+
+                function checkClearance() {
+                    if (item.cleared) return;
+                    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    let transparentPixels = 0;
+                    const totalPixels = imageData.data.length / 4;
+                    for (let p = 3; p < imageData.data.length; p += 4) {
+                        if (imageData.data[p] === 0) transparentPixels++;
+                    }
+                    if (transparentPixels / totalPixels > 0.4) {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        item.cleared = true;
+
+                        if (canvases.every(c => c.cleared) && !hasPopped) {
+                            hasPopped = true;
+                            document.getElementById('std-text').style.opacity = '1';
+                            document.getElementById('instruction-txt').innerText = "We can't wait to celebrate with you!";
+
+                            if (typeof confetti === 'function') {
+                                var duration = 3 * 1000; var animationEnd = Date.now() + duration;
+                                var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+                                var interval = setInterval(function () {
+                                    var timeLeft = animationEnd - Date.now();
+                                    if (timeLeft <= 0) return clearInterval(interval);
+                                    var particleCount = 50 * (timeLeft / duration);
+                                    confetti(Object.assign({}, defaults, { particleCount, origin: { x: Math.random() * (0.3 - 0.1) + 0.1, y: Math.random() - 0.2 }, colors: ['#bfa175', '#8aa382', '#ffffff'] }));
+                                    confetti(Object.assign({}, defaults, { particleCount, origin: { x: Math.random() * (0.9 - 0.7) + 0.7, y: Math.random() - 0.2 }, colors: ['#bfa175', '#8aa382', '#ffffff'] }));
+                                }, 250);
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 5. Highly Detailed Scroll Animation Logic for 3D Miniature Journey
+            const eventsSection = document.getElementById('events-section');
+            const travelGroup = document.getElementById('traveling-group');
+
+            const tharImg = document.getElementById('asset-thar');
+            const vintageImg = document.getElementById('asset-vintage');
+
+            let lastScrollY = window.scrollY;
+            let drivingTimeout;
+
+            window.addEventListener('scroll', () => {
+                if (!eventsSection) return;
+
+                // Driving state detection
+                clearTimeout(drivingTimeout);
+                travelGroup.classList.add('is-driving');
+                drivingTimeout = setTimeout(() => {
+                    travelGroup.classList.remove('is-driving');
+                }, 150);
+
+                const sectionRect = eventsSection.getBoundingClientRect();
+                const sectionTop = sectionRect.top;
+                const sectionHeight = sectionRect.height;
+                const viewportHeight = window.innerHeight;
+
+                // We calculate 'progress' as a value from 0 to 1 based on how deep we are into the events section
+                if (sectionTop < viewportHeight && sectionTop > -sectionHeight) {
+                    let progress = (viewportHeight / 2 - sectionTop) / sectionHeight;
+                    progress = Math.max(0, Math.min(progress, 1));
+
+                    let yPos = 0;
+
+                    // State Map:
+                    // 0.00 -> 0.40 : Driving Thar down to Engagement
+                    // 0.40 -> 1.00 : Driving Vintage down to Wedding & Reception
+
+                    // Position Logic
+                    if (progress < 0.40) {
+                        yPos = (progress / 0.40) * 0.30;
+                    } else {
+                        yPos = 0.30 + ((progress - 0.40) / 0.60) * (0.92 - 0.30);
+                    }
+
+                    travelGroup.style.top = (yPos * sectionHeight) + 'px';
+
+                    // Visibility (Opacity) Logic
+                    // Thar (visible from start until engagement section)
+                    tharImg.style.opacity = progress < 0.40 ? '1' : '0';
+                    vintageImg.style.opacity = progress >= 0.40 ? '1' : '0';
+
+                    // Maintain upright position regardless of scroll direction to prevent inversion
+                    travelGroup.style.transform = 'translateX(-50%)';
+                    lastScrollY = window.scrollY;
+                }
+            });
+
+            // 6. Random Positive Message Feature
+            const msgBtn = document.getElementById('msg-btn');
+            if (msgBtn) {
+                const messages = [
+                    "Your presence is the best gift we could ask for! 🤍",
+                    "Get ready to eat, drink, and dance the night away! 🥂",
+                    "We are so blessed to share this beautiful day with you. ✨",
+                    "Love, laughter, and happily ever after—see you soon! 💍",
+                    "Thank you for being such a wonderful part of our lives. 🌿",
+                    "Bring your dancing shoes! We can't wait to celebrate. 🎶",
+                    "A journey of a thousand miles begins with a single step, and we're so glad you're here for ours! 😊",
+                    "Memories are sweeter when shared with you. 📸"
+                ];
+
+                // Shuffle logic to ensure randomness without immediate repeating
+                let lastMsg = "";
+
+                msgBtn.addEventListener('click', () => {
+                    const msgBox = document.getElementById('random-msg-text');
+                    msgBox.style.opacity = '0';
+                    setTimeout(() => {
+                        let randomMsg = lastMsg;
+                        // Avoid picking the exact same message twice consecutively
+                        while (randomMsg === lastMsg) {
+                            randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                        }
+                        lastMsg = randomMsg;
+
+                        msgBox.innerText = `"${randomMsg}"`;
+                        msgBox.style.opacity = '1';
+                        msgBox.style.transition = 'opacity 0.5s ease';
+                    }, 300);
+
+                    if (typeof confetti === 'function') {
+                        confetti({ particleCount: 30, spread: 60, origin: { y: 0.8 }, colors: ['#bfa175', '#8aa382'] });
+                    }
+                });
+            }
+
+        });
+    </script>
+</body>
+
+</html>
